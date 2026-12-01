@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
-const MODEL_NAME = "gemini-3.8-flash";
+const MODEL_NAME = "gemini-4-hydrogen";
 const TTS_MODEL_NAME = "gemini-3.8-flash-lite-tts";
 const DEFAULT_TTS_VOICE = "Kore";
 
@@ -43,74 +43,139 @@ const DIGIT_WORDS_SV: Record<string, string> = {
   "9": "nio",
 };
 
+const ONES_SV = ["noll", "ett", "två", "tre", "fyra", "fem", "sex", "sju", "åtta", "nio"];
+const TEENS_SV = ["tio", "elva", "tolv", "tretton", "fjorton", "femton", "sexton", "sjutton", "arton", "nitton"];
+const TENS_SV = ["", "", "tjugo", "trettio", "fyrtio", "femtio", "sextio", "sjuttio", "åttio", "nittio"];
+
 function formatTwoDigitPairSvServer(pairStr: string): string {
-  if (!pairStr || pairStr.length !== 2) return pairStr;
-  if (pairStr[0] === "0") {
-    return `noll ${DIGIT_WORDS_SV[pairStr[1]] || pairStr[1]}`;
+  if (!pairStr || pairStr.length !== 2 || !/^\d{2}$/.test(pairStr)) return pairStr;
+  const d1 = Number(pairStr[0]);
+  const d2 = Number(pairStr[1]);
+  if (d1 === 0) {
+    return `noll ${ONES_SV[d2]}`;
   }
-  return pairStr;
+  if (d1 === 1) {
+    return TEENS_SV[d2];
+  }
+  return d2 === 0 ? TENS_SV[d1] : `${TENS_SV[d1]}${ONES_SV[d2]}`;
 }
 
 function formatSwedishRadioSpeechServer(rawText: string): string {
   if (!rawText) return "";
   let txt = String(rawText);
-  txt = txt.replace(/\b9-([0-9])\b/g, (_m, d) => `nio ${DIGIT_WORDS_SV[d] || d}`);
-  txt = txt.replace(/\b(\d{2})-(\d{2})\s*(\d{2})\b/g, (_m, p1, p2, p3) => {
+
+  // 1. Patrullnummer: alltid två siffror i taget (t.ex. 97-3320, 97-33 20, 97 33 20, 97 3320, 973320 -> nittiosju trettiotre tjugo)
+  txt = txt.replace(/(?<![\d.:-])(\d{2})\s*[-–]\s*(\d{2})\s*(\d{2})(?![\d.:-])/g, (_m, p1, p2, p3) => {
     return `${formatTwoDigitPairSvServer(p1)} ${formatTwoDigitPairSvServer(p2)} ${formatTwoDigitPairSvServer(p3)}`;
   });
-  txt = txt.replace(/\b(97|34|24)(\d{2})(\d{2})\b/g, (_m, p1, p2, p3) => {
+  txt = txt.replace(/(?<![\d.:-])(\d{2})\s+(\d{2})\s*(\d{2})(?![\d.:-])/g, (_m, p1, p2, p3) => {
     return `${formatTwoDigitPairSvServer(p1)} ${formatTwoDigitPairSvServer(p2)} ${formatTwoDigitPairSvServer(p3)}`;
   });
+  txt = txt.replace(/(?<![\d.:-])(\d{2})(\d{2})(\d{2})(?![\d.:-])/g, (_m, p1, p2, p3) => {
+    return `${formatTwoDigitPairSvServer(p1)} ${formatTwoDigitPairSvServer(p2)} ${formatTwoDigitPairSvServer(p3)}`;
+  });
+
+  // 2. RLC-nummer: enstaviga/enskilda siffror (t.ex. RLC 9-7, RLC 9 7, 9-7, RLC 97 -> nio sju)
+  txt = txt.replace(/\bRLC\s*(\d)\s*[-–\s]?\s*(\d)\b/gi, (_m, d1, d2) => {
+    return `RLC ${DIGIT_WORDS_SV[d1] || d1} ${DIGIT_WORDS_SV[d2] || d2}`;
+  });
+  txt = txt.replace(/(?<![\d.:-])(9)\s*[-–]\s*([0-9])(?![\d.:-])/g, (_m, _d1, d2) => {
+    return `nio ${DIGIT_WORDS_SV[d2] || d2}`;
+  });
+
   return txt;
+}
+
+const TTS_FALLBACK_MODELS = [TTS_MODEL_NAME, "gemini-3.8-flash-tts"];
+const ttsCooldownUntil = new Map<string, number>();
+
+function parseRetryDelayMs(errText: string): number {
+  const match = errText.match(/retryDelay["']?\s*:\s*["']?(\d+)s/i) || errText.match(/retry in\s+(?:(\d+)h)?(?:(\d+)m)?(\d+)/i);
+  if (match && match[1] && !match[2] && !match[3]) {
+    const sec = Number(match[1]);
+    if (Number.isFinite(sec) && sec > 0) return Math.min(sec * 1000, 60 * 60 * 1000);
+  }
+  return 15 * 60 * 1000;
 }
 
 async function synthesizeSwedishRadioSpeech(
   ai: GoogleGenAI,
   text: string,
   voiceName = DEFAULT_TTS_VOICE
-): Promise<{ audioBase64: string; audioMimeType: string } | null> {
+): Promise<{ audioBase64: string | null; audioMimeType: string | null; ttsFallbackReason: string | null }> {
   const spokenText = formatSwedishRadioSpeechServer(text).trim();
-  if (!spokenText) return null;
+  if (!spokenText) {
+    return { audioBase64: null, audioMimeType: null, ttsFallbackReason: null };
+  }
 
-  const ttsResult = await ai.models.generateContent({
-    model: TTS_MODEL_NAME,
-    contents: [
-      {
-        role: "user",
-        parts: [
+  let sawQuotaLimit = false;
+  const now = Date.now();
+
+  for (const ttsModel of TTS_FALLBACK_MODELS) {
+    const cooldown = ttsCooldownUntil.get(ttsModel) || 0;
+    if (cooldown > now) {
+      sawQuotaLimit = true;
+      continue;
+    }
+
+    try {
+      const ttsResult = await ai.models.generateContent({
+        model: ttsModel,
+        contents: [
           {
-            text: spokenText,
-            speechMetadata: {
-              style:
-                "Lugn, saklig och tydlig svensk polisradiooperatör som talar på svenska över Rakel-radio med kort, professionell radiodisciplin.",
-            },
+            role: "user",
+            parts: [
+              {
+                text: spokenText,
+                speechMetadata: {
+                  style:
+                    "Lugn, saklig och tydlig svensk polisradiooperatör som talar på svenska över Rakel-radio med kort, professionell radiodisciplin.",
+                },
+              },
+            ],
           },
         ],
-      },
-    ],
-    config: {
-      responseModalities: ["AUDIO"],
-      speechConfig: {
-        voiceConfig: {
-          prebuiltVoiceConfig: {
-            voiceName: voiceName || DEFAULT_TTS_VOICE,
+        config: {
+          responseModalities: ["AUDIO"],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: {
+                voiceName: voiceName || DEFAULT_TTS_VOICE,
+              },
+            },
           },
+          abortSignal: AbortSignal.timeout(10000),
         },
-      },
-      abortSignal: AbortSignal.timeout(15000),
-    },
-  });
+      });
 
-  const parts = ttsResult.candidates?.[0]?.content?.parts || [];
-  for (const part of parts) {
-    if (part.inlineData?.data) {
-      return {
-        audioBase64: part.inlineData.data,
-        audioMimeType: part.inlineData.mimeType || "audio/wav",
-      };
+      const parts = ttsResult.candidates?.[0]?.content?.parts || [];
+      for (const part of parts) {
+        if (part.inlineData?.data) {
+          return {
+            audioBase64: part.inlineData.data,
+            audioMimeType: part.inlineData.mimeType || "audio/wav",
+            ttsFallbackReason: null,
+          };
+        }
+      }
+    } catch (ttsErr) {
+      const { status, message } = extractStatusAndMessage(ttsErr);
+      if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(message)) {
+        sawQuotaLimit = true;
+        const cooldownMs = parseRetryDelayMs(message);
+        ttsCooldownUntil.set(ttsModel, Date.now() + cooldownMs);
+        console.info(`Server TTS ${ttsModel} quota reached (429); caching fallback cooldown.`);
+      } else {
+        console.info(`Server TTS ${ttsModel} unavailable (${status}); using browser speechSynthesis fallback.`);
+      }
     }
   }
-  return null;
+
+  return {
+    audioBase64: null,
+    audioMimeType: null,
+    ttsFallbackReason: sawQuotaLimit ? "quota_exceeded" : "unavailable",
+  };
 }
 
 function getGeminiClient(apiVersion?: string): GoogleGenAI {
@@ -134,8 +199,8 @@ function getResponseSchemaForKind(kind: AiRlcRequestKind): Schema {
     return {
       type: Type.OBJECT,
       properties: {
-        responderCallsign: { type: Type.STRING },
-        spokenResponse: { type: Type.STRING },
+        responderCallsign: { type: Type.STRING, description: "Anropad patrulls/enhets anropsnummer, t.ex. 97 54 20." },
+        spokenResponse: { type: Type.STRING, description: "Kort och realistiskt radiosvar på svenska som slutar med 'kom'." },
       },
       required: ["responderCallsign", "spokenResponse"],
     };
@@ -144,9 +209,9 @@ function getResponseSchemaForKind(kind: AiRlcRequestKind): Schema {
     return {
       type: Type.OBJECT,
       properties: {
-        transcript: { type: Type.STRING },
-        responderCallsign: { type: Type.STRING },
-        spokenResponse: { type: Type.STRING },
+        transcript: { type: Type.STRING, description: "Ordagrann svensk transkribering av RLC-operatörens röst." },
+        responderCallsign: { type: Type.STRING, description: "Anropad patrulls/enhets anropsnummer, t.ex. 97 54 20." },
+        spokenResponse: { type: Type.STRING, description: "Kort och realistiskt radiosvar på svenska som slutar med 'kom'." },
       },
       required: ["transcript", "responderCallsign", "spokenResponse"],
     };
@@ -155,10 +220,13 @@ function getResponseSchemaForKind(kind: AiRlcRequestKind): Schema {
     return {
       type: Type.OBJECT,
       properties: {
-        transcript: { type: Type.STRING },
-        shouldReply: { type: Type.BOOLEAN },
-        responderLabel: { type: Type.STRING },
-        spokenResponse: { type: Type.STRING },
+        transcript: { type: Type.STRING, description: "Ordagrann svensk transkribering av patrullens radiosändning." },
+        shouldReply: {
+          type: Type.BOOLEAN,
+          description: "Alltid true när patrullen talar, ställer en fråga, lämnar ett svar/rapport eller avslutar med 'kom' eller 'slut, kom'. Endast false vid ren tystnad/brus utan begripliga ord.",
+        },
+        responderLabel: { type: Type.STRING, description: "T.ex. RLC 9-7." },
+        spokenResponse: { type: Type.STRING, description: "Tydligt och sakligt radiosvar på svenska från RLC (eller RAPS-enhet)." },
         sdsFollowUp: { type: Type.STRING },
         newStatus: { type: Type.STRING },
       },
@@ -168,9 +236,12 @@ function getResponseSchemaForKind(kind: AiRlcRequestKind): Schema {
   return {
     type: Type.OBJECT,
     properties: {
-      shouldReply: { type: Type.BOOLEAN },
-      responderLabel: { type: Type.STRING },
-      spokenResponse: { type: Type.STRING },
+      shouldReply: {
+        type: Type.BOOLEAN,
+        description: "Alltid true när patrullen ställer en fråga, lämnar ett svar/rapport, skickar anropsbegäran eller avslutar med 'kom' eller 'slut, kom'. Endast false om meddelandet är helt tomt.",
+      },
+      responderLabel: { type: Type.STRING, description: "T.ex. RLC 9-7." },
+      spokenResponse: { type: Type.STRING, description: "Tydligt och sakligt radiosvar på svenska från RLC (eller RAPS-enhet)." },
       sdsFollowUp: { type: Type.STRING },
       newStatus: { type: Type.STRING },
     },
@@ -250,15 +321,18 @@ async function startServer() {
 
       const responseSchema = getResponseSchemaForKind(kind);
 
-      const candidateModels: Array<{ model: string; timeoutMs: number; thinkingLevel?: ThinkingLevel }> = [
-        { model: "gemini-3.1-flash-lite", timeoutMs: 18000, thinkingLevel: ThinkingLevel.MINIMAL },
-        { model: "gemini-4-hydrogen", timeoutMs: 18000, thinkingLevel: ThinkingLevel.LOW },
-        { model: MODEL_NAME, timeoutMs: 15000 },
+      const candidateModels: Array<{ model: string; timeoutMs: number; thinkingLevel?: ThinkingLevel; delayBeforeMs?: number }> = [
+        { model: "gemini-3.1-flash-lite", timeoutMs: 10000, thinkingLevel: ThinkingLevel.MINIMAL },
+        { model: MODEL_NAME, timeoutMs: 12000, thinkingLevel: ThinkingLevel.LOW },
+        { model: "gemini-3.1-flash-lite", timeoutMs: 12000, thinkingLevel: ThinkingLevel.MINIMAL, delayBeforeMs: 400 },
       ];
       let result: Awaited<ReturnType<typeof ai.models.generateContent>> | null = null;
       let lastErr: unknown = null;
 
       for (const cfg of candidateModels) {
+        if (cfg.delayBeforeMs) {
+          await new Promise((r) => setTimeout(r, cfg.delayBeforeMs));
+        }
         try {
           result = await ai.models.generateContent({
             model: cfg.model,
@@ -295,34 +369,45 @@ async function startServer() {
       const cleanedJson = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
       const parsed = JSON.parse(cleanedJson);
 
+      if (kind === "patrol_text" || kind === "patrol_audio" || kind === "call_request") {
+        const hasSpoken = typeof parsed?.spokenResponse === "string" && parsed.spokenResponse.trim().length > 0;
+        const transcriptOrPrompt = kind === "patrol_audio"
+          ? (typeof parsed?.transcript === "string" ? parsed.transcript.trim() : "")
+          : userPrompt;
+        const expectsReply = /\b(kom|slut)\b|\?/i.test(transcriptOrPrompt) || (kind !== "patrol_audio" && transcriptOrPrompt.length > 0);
+        if (hasSpoken && (parsed?.shouldReply === false && expectsReply)) {
+          parsed.shouldReply = true;
+        } else if (!hasSpoken && expectsReply && (transcriptOrPrompt.length >= 3 || kind === "call_request")) {
+          parsed.shouldReply = true;
+          parsed.spokenResponse = "Uppfattat, fortsätt, kom.";
+        }
+      }
+
       let audioBase64: string | null = null;
       let audioMimeType: string | null = null;
+      let ttsFallbackReason: string | null = null;
       if (
         body.includeAudio !== false &&
         parsed?.shouldReply !== false &&
         typeof parsed?.spokenResponse === "string" &&
         parsed.spokenResponse.trim().length > 0
       ) {
-        try {
-          const ttsAi = getGeminiClient("v1beta");
-          const ttsAudio = await synthesizeSwedishRadioSpeech(
-            ttsAi,
-            parsed.spokenResponse,
-            typeof body.voiceName === "string" && body.voiceName.trim() ? body.voiceName.trim() : DEFAULT_TTS_VOICE
-          );
-          if (ttsAudio) {
-            audioBase64 = ttsAudio.audioBase64;
-            audioMimeType = ttsAudio.audioMimeType;
-          }
-        } catch (ttsErr) {
-          console.warn("Server /api/ai-rlc TTS fallback to browser speechSynthesis:", ttsErr);
-        }
+        const ttsAi = getGeminiClient("v1beta");
+        const ttsAudio = await synthesizeSwedishRadioSpeech(
+          ttsAi,
+          parsed.spokenResponse,
+          typeof body.voiceName === "string" && body.voiceName.trim() ? body.voiceName.trim() : DEFAULT_TTS_VOICE
+        );
+        audioBase64 = ttsAudio.audioBase64;
+        audioMimeType = ttsAudio.audioMimeType;
+        ttsFallbackReason = ttsAudio.ttsFallbackReason;
       }
 
       res.json({
         ...parsed,
         audioBase64,
         audioMimeType,
+        ttsFallbackReason,
       });
     } catch (err) {
       const { status, message } = extractStatusAndMessage(err);
@@ -345,15 +430,11 @@ async function startServer() {
         text,
         typeof body.voiceName === "string" && body.voiceName.trim() ? body.voiceName.trim() : DEFAULT_TTS_VOICE
       );
-      if (!ttsAudio) {
-        res.status(502).json({ error: "Kunde inte generera ljud från Gemini TTS." });
-        return;
-      }
       res.json(ttsAudio);
     } catch (err) {
       const { status, message } = extractStatusAndMessage(err);
-      console.error("Server /api/ai-rlc-tts error:", err);
-      res.status(status).json({ error: message });
+      console.info(`Server /api/ai-rlc-tts fallback (${status}): ${message}`);
+      res.json({ audioBase64: null, audioMimeType: null, ttsFallbackReason: "unavailable" });
     }
   });
 
