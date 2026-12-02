@@ -655,24 +655,24 @@
 }
 .titan-sds-top-pill {
     display: none; align-items: center; gap: 5px;
-    background: #e07b1f; border: 1px solid #f59e0b; color: #ffffff;
+    background: #b95d2d; border: 1px solid #f59e0b; color: #ffffff;
     border-radius: 5px; padding: 5px 10px; height: 34px;
     font-size: 12.5px; font-weight: 800; letter-spacing: 0.3px;
     cursor: pointer; flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(224, 123, 31, 0.4);
+    box-shadow: 0 2px 8px rgba(185, 93, 45, 0.45);
     animation: titanOrangeGlow 1.3s infinite alternate;
 }
 .titan-sds-top-pill.active { display: inline-flex; }
 @keyframes titanOrangeGlow {
-    0% { background: #d97316; box-shadow: 0 0 6px rgba(234, 88, 12, 0.35); }
-    100% { background: #ea8825; box-shadow: 0 0 14px rgba(245, 158, 11, 0.7); }
+    0% { background: #b95d2d; box-shadow: 0 0 6px rgba(234, 88, 12, 0.35); }
+    100% { background: #d66e33; box-shadow: 0 0 14px rgba(245, 158, 11, 0.7); }
 }
 
 /* Active Talkgroup + Speaker Mute/Volume Box (exact TITAN top-right widget) */
 .titan-top-tg-wrap {
     display: flex; align-items: stretch; height: 38px; flex-shrink: 0;
     border-radius: 5px; overflow: hidden;
-    border: 1px solid #3f4652;
+    border: 1px solid #444b57;
     background: #282d35;
 }
 .titan-top-tg-wrap.indiv-call {
@@ -695,23 +695,23 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .titan-top-spk-btn {
-    width: 40px; height: 100%; border: none; border-left: 1px solid #3f4652;
-    background: #484f5b; color: #f8fafc;
+    width: 42px; height: 100%; border: none; border-left: 1px solid #444b57;
+    background: #6c727c; color: #ffffff;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     cursor: pointer; position: relative; padding: 0;
     transition: background 0.12s;
     touch-action: none;
 }
-.titan-top-spk-btn:hover { background: #565f6e; }
+.titan-top-spk-btn:hover { background: #7b828e; }
 .titan-top-spk-btn.muted {
-    background: #b91c1c !important;
+    background: #b83a2d !important;
     color: #ffffff;
 }
 .titan-spk-mini-bars {
     display: flex; gap: 2px; align-items: flex-end; height: 4px;
 }
 .titan-spk-mini-bars span {
-    width: 3px; height: 4px; border-radius: 1px; background: rgba(255,255,255,0.25);
+    width: 3px; height: 4px; border-radius: 1px; background: rgba(255,255,255,0.28);
 }
 .titan-spk-mini-bars span.on { background: #ffffff; }
 
@@ -759,18 +759,19 @@
     box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.35), 0 3px 10px rgba(0, 0, 0, 0.6);
 }
 
-/* Navy Top Route Banner (exact video 11:57–12:20) */
+/* Navy Top Route Pill Banner (exact video 11:57–12:20) */
 .titan-nav-banner {
-    position: absolute; top: 0; left: 0; right: 0; z-index: 1050;
-    background: #1b325f; color: #ffffff;
-    padding: 8px 12px; display: none; align-items: center; gap: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.16);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    position: absolute; top: 10px; left: 10px; right: 10px; z-index: 1050;
+    background: rgba(24, 48, 92, 0.96); color: #ffffff;
+    padding: 8px 12px; border-radius: 10px;
+    display: none; align-items: center; gap: 10px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.38);
 }
 .titan-nav-banner.active { display: flex; }
 .titan-nav-banner-icon {
     width: 28px; height: 28px; border-radius: 6px;
-    background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
 }
 .titan-nav-banner-txt { flex: 1; min-width: 0; line-height: 1.2; }
@@ -788,7 +789,7 @@
     font-size: 10.5px; font-weight: 700; cursor: pointer;
     transition: top 0.15s ease, background 0.12s;
 }
-.titan-nav-mer-btn.shifted { top: 56px; }
+.titan-nav-mer-btn.shifted { top: 64px; }
 .titan-nav-mer-btn:hover { background: #ffffff; }
 .titan-nav-mer-btn:active { transform: scale(0.96); }
 
@@ -798,7 +799,7 @@
     display: none; flex-direction: column; gap: 8px;
     transition: top 0.15s ease;
 }
-.titan-map-popover.shifted { top: 56px; }
+.titan-map-popover.shifted { top: 64px; }
 .titan-map-popover.active { display: flex; }
 .titan-map-pop-row { display: flex; gap: 8px; align-items: center; }
 .titan-map-circle-btn {
@@ -856,39 +857,44 @@
 .titan-nav-rc-btn.go { background: #6d3fc0; color: #ffffff; box-shadow: 0 2px 8px rgba(109, 63, 192, 0.4); }
 .titan-nav-rc-btn.go:hover { background: #5b21b6; }
 
-/* Inline Left-Pane Navigation Destination Search Overlay (video 11:47–11:55) */
+/* Inline Left-Pane Navigation Destination Search Overlay (Exact Dark Matte TITAN — video 11:48) */
 .titan-nav-search-overlay {
     position: absolute; inset: 0; z-index: 1200;
-    background: #f3f4f6; color: #111827;
+    background: #1b1f26; color: #f8fafc;
     display: none; flex-direction: column;
 }
 .titan-nav-search-overlay.active { display: flex; }
 .titan-nav-search-top {
     display: flex; align-items: center; gap: 6px; padding: 8px;
-    background: #ffffff; border-bottom: 1px solid #d1d5db;
+    background: #1b1f26; border-bottom: 1px solid #2e3440;
 }
 .titan-nav-search-back {
-    width: 34px; height: 34px; border-radius: 6px; border: 1px solid #d1d5db;
-    background: #f9fafb; color: #111827; font-size: 18px; font-weight: 700; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 6px; border: 1px solid #444d5c;
+    background: #333a46; color: #f8fafc; font-size: 18px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
 }
+.titan-nav-search-back:hover { background: #434c5c; }
 .titan-nav-search-input {
-    flex: 1; height: 34px; border: 1px solid #9ca3af; border-radius: 6px;
+    flex: 1; height: 34px; border: 1px solid #64748b; border-radius: 6px;
     padding: 0 10px; font-size: 13.5px; color: #111827; background: #ffffff; outline: none;
 }
-.titan-nav-search-input:focus { border-color: #4f46e5; }
+.titan-nav-search-input:focus { border-color: #60a5fa; }
 .titan-nav-search-results {
     flex: 1; overflow-y: auto; padding: 6px 8px; display: flex; flex-direction: column; gap: 5px;
+    background: #181c22;
 }
 .titan-nav-search-row {
-    background: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px;
+    background: #252b35; border: 1px solid #353d4a; border-radius: 6px;
     padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    cursor: pointer; text-align: left;
+    cursor: pointer; text-align: left; color: #f8fafc;
 }
-.titan-nav-search-row:hover { background: #eef2ff; border-color: #a5b4fc; }
+.titan-nav-search-row:hover { background: #2f3745; border-color: #4f5d73; }
 .titan-nav-gatu-badge {
-    font-size: 10.5px; font-weight: 700; color: #4338ca; background: #e0e7ff;
-    padding: 3px 7px; border-radius: 4px; flex-shrink: 0; white-space: nowrap;
+    font-size: 10.5px; font-weight: 700; color: #f1f5f9; background: #424b59;
+    border: 1px solid #596578;
+    padding: 4px 8px; border-radius: 4px; flex-shrink: 0; white-space: nowrap;
 }
+.titan-nav-gatu-badge:hover { background: #525d6e; }
 
 /* Titan Right Pane (Dynamic Inline Modules — 50% width alongside Left Map) */
 .titan-right-pane {
@@ -925,7 +931,7 @@
 .titan-rakel-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
 .titan-btn {
     background: #555d69;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 5px; color: #f8fafc;
     font-family: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: 0.1px;
     padding: 8px 12px; min-height: 44px;
@@ -936,11 +942,11 @@
 }
 .titan-btn:hover { filter: brightness(1.09); }
 .titan-btn:active { transform: translateY(1px); filter: brightness(0.94); }
-.titan-btn-light { background: #6b727d; }
-.titan-btn-dark { background: #454c57; }
-.titan-btn-mid { background: #505763; }
-.titan-btn-action { background: #3b6346; border-color: rgba(134, 239, 172, 0.25); color: #ffffff; }
-.titan-btn-hangup { background: #8f2424; border-color: rgba(248, 113, 113, 0.3); color: #ffffff; justify-content: center; padding: 8px; }
+.titan-btn-light { background: #747982; }
+.titan-btn-dark { background: #4b545f; }
+.titan-btn-mid { background: #5c616a; }
+.titan-btn-action { background: #3d6a47; border-color: rgba(134, 239, 172, 0.25); color: #ffffff; }
+.titan-btn-hangup { background: #94382f; border-color: rgba(248, 113, 113, 0.3); color: #ffffff; justify-content: center; padding: 8px; }
 .titan-btn-orange, .titan-btn.confirm-armed {
     background: #c2572a !important;
     border-color: #f97316 !important;
@@ -953,13 +959,13 @@
     color: #ffffff !important;
 }
 .titan-btn.sds-unread {
-    background: #d97316 !important;
+    background: #b95d2d !important;
     border-color: #fbbf24 !important;
     color: #ffffff !important;
     animation: titanOrangeGlow 1.3s infinite alternate;
 }
 .titan-btn.is-selected {
-    background: #1d4f82 !important;
+    background: #0e6196 !important;
     border-color: #60a5fa !important;
     color: #ffffff !important;
 }
@@ -968,14 +974,19 @@
     flex-shrink: 0; opacity: 0.95;
 }
 .titan-rakel-bottom-row1 {
-    display: grid; grid-template-columns: 1fr 1fr 64px; gap: 8px; flex-shrink: 0; height: 54px;
+    display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 8px; flex-shrink: 0; height: 60px;
 }
 .titan-rakel-bottom-row2 {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex-shrink: 0; height: 54px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex-shrink: 0; height: 58px;
 }
 .titan-btn-compact {
     min-height: 0; height: 100%; padding: 6px 10px; font-size: 12.5px; line-height: 1.15;
     justify-content: center; text-align: center; gap: 7px;
+}
+.titan-btn-stacked {
+    min-height: 0; height: 100%; padding: 6px 6px;
+    flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    gap: 3px; font-size: 11.5px; font-weight: 600; line-height: 1.12;
 }
 
 /* Scrollable 2-Column Grid for Status / INSATS / RAPS / Portöppning / Mer */
@@ -1037,46 +1048,46 @@
 }
 .titan-idx-submit:hover { background: #256bb0; }
 
-/* TITAN Bottom Dock Bar (exact PDF Page 5 & Video 01:28, 08:06, 11:05, 12:34) */
+/* TITAN Bottom Dock Bar (Exact 9-Tile Police Blue / Matte Grey / Recessed Active from PDF p.5 & Video) */
 .titan-bottombar {
-    height: 52px;
-    background: #14171d;
+    height: 56px;
+    background: #111419;
     border-top: 1px solid #2b313c;
-    display: flex; align-items: stretch; justify-content: space-between;
-    padding: 4px 6px; gap: 4px; flex-shrink: 0; z-index: 20;
-}
-.titan-dock-group {
-    display: flex; align-items: stretch; gap: 4px;
-}
-.titan-dock-divider {
-    width: 1px; background: #2d333f; margin: 4px 2px;
+    display: grid; grid-template-columns: 46px repeat(7, 1fr) 46px;
+    align-items: stretch;
+    padding: 4px 5px; gap: 4px; flex-shrink: 0; z-index: 20;
 }
 .titan-bottom-btn {
-    background: #232831; border: 1.5px solid #303744;
-    color: #d1d5db; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    font-size: 10px; font-weight: 600; cursor: pointer; padding: 3px 10px; border-radius: 5px;
-    min-width: 58px; position: relative; transition: background 0.1s, border-color 0.12s, color 0.12s;
+    background: #0e6196; border: 1px solid #1e7bb8;
+    color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 3px 4px; border-radius: 4px;
+    min-width: 0; position: relative; transition: background 0.1s, border-color 0.12s, box-shadow 0.12s;
 }
-.titan-bottom-btn.expand-btn { min-width: 40px; padding: 3px 8px; }
-.titan-bottom-btn:hover { background: #2e3542; color: #ffffff; }
-.titan-bottom-btn.active {
-    background: #17497a;
-    border-color: #60a5fa;
+.titan-bottom-btn.util-tile {
+    background: #7a8088; border: 1px solid #9399a3;
     color: #ffffff;
+}
+.titan-bottom-btn.expand-btn { padding: 3px; }
+.titan-bottom-btn:hover { filter: brightness(1.09); }
+.titan-bottom-btn.active {
+    background: #1b232e;
+    border: 1.5px solid #52647a;
+    color: #ffffff;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.58);
 }
 .titan-bottom-btn.hr-alert {
     border-color: #f97316 !important;
-    background: #5a2c14;
+    background: #c2572a !important;
     color: #ffffff;
-    box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
 }
 .titan-bottom-btn .dock-badge {
-    position: absolute; top: 3px; right: 4px;
+    position: absolute; top: 4px; right: 5px;
     width: 8px; height: 8px; border-radius: 50%;
-    background: #f97316; display: none;
+    background: #fbbf24; border: 1px solid #ffffff; display: none;
 }
 .titan-bottom-btn.hr-alert .dock-badge { display: block; }
-.titan-bottom-icon { display: flex; align-items: center; justify-content: center; height: 18px; }
+.titan-bottom-icon { display: flex; align-items: center; justify-content: center; height: 19px; }
 
 /* Real Sepura HBC3 Photographic Handset (244x676 native aspect ratio) */
 .hbc3-handset {
@@ -1338,28 +1349,41 @@
 .hbc3-hit-btn.round-key { border-radius: 10px; }
 .hbc3-hit-btn.pill-key { border-radius: 7px; }
 
-/* TITAN Segmented Volume Slider Overlay (exact video 10:44–10:51) */
+/* TITAN Segmented Volume Slider Overlay (Exact Right-Pane Drop Overlay — video 10:45) */
 .titan-volume-overlay {
-    position: absolute; top: 54px; right: 12px; width: 420px; max-width: calc(50% - 20px);
-    background: rgba(24, 28, 34, 0.97); border: 1px solid #48505d; border-radius: 8px;
-    padding: 14px 16px; z-index: 3200; display: none; flex-direction: column; gap: 12px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85); color: #f8fafc;
+    position: absolute; top: 48px; right: 0; width: 50%;
+    background: rgba(20, 23, 28, 0.96); border-left: 1px solid #353c48; border-bottom: 1px solid #48505d;
+    border-radius: 0 0 8px 8px;
+    padding: 16px 18px 14px; z-index: 3200; display: none; flex-direction: column; gap: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85); color: #f8fafc;
 }
 .titan-volume-overlay.active { display: flex; }
 .titan-vol-bars-row {
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 14px; padding: 6px 4px;
 }
+.titan-vol-spk-step {
+    background: transparent; border: none; color: #f1f5f9;
+    width: 34px; height: 42px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+}
+.titan-vol-spk-step:hover { background: rgba(255, 255, 255, 0.1); }
 .titan-vol-segments {
-    flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; height: 48px;
-    align-items: stretch; cursor: pointer;
+    flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; height: 68px;
+    align-items: stretch; cursor: pointer; position: relative;
+}
+.titan-vol-segments::before {
+    content: ''; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px;
+    background: #5c6370; transform: translateY(-50%); z-index: 0; pointer-events: none;
 }
 .titan-vol-seg {
-    background: #3a404a; border-radius: 6px; border: 1px solid #4d5563;
-    transition: background 0.1s ease;
+    position: relative; z-index: 1;
+    background: #2d323a; border-radius: 4px; border: 1px solid #454d5a;
+    transition: background 0.1s ease, border-color 0.1s ease;
 }
 .titan-vol-seg.filled {
-    background: #e2e8f0; border-color: #ffffff;
-    box-shadow: 0 0 8px rgba(226, 232, 240, 0.35);
+    background: #737a86; border-color: #9ba3b0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
 }
 
 /* TITAN Inline HR & SDS Reader (exact video 08:08–08:58) */
@@ -3765,78 +3789,73 @@ body.device-mode-hbc3 .titan-exit-solo-btn {
             <div class="titan-right-pane" id="titanRightPane"></div>
         </div>
 
-        <!-- BOTTOM DOCK BAR (EXACT PDF PAGE 5 & VIDEO LAYOUT) -->
+        <!-- BOTTOM DOCK BAR (EXACT 9-TILE TITAN LAYOUT FROM PDF PAGE 5 & VIDEO) -->
         <div class="titan-bottombar">
-            <div class="titan-dock-group">
-                <button class="titan-bottom-btn expand-btn" id="tNavExpandLeft" title="Maximera / återställ vänster panel" onclick="titanSetLayout('left-full')">
-                    <span class="titan-bottom-icon">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                    </span>
-                </button>
-                <button class="titan-bottom-btn active" id="tNavNavigation" onclick="titanBottomNav('navigation')">
-                    <span class="titan-bottom-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                    </span>
-                    <span>Navigation</span>
-                </button>
-                <button class="titan-bottom-btn" id="tNavKamera" onclick="titanBottomNav('kamera')">
-                    <span class="titan-bottom-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    </span>
-                    <span>Kamera</span>
-                </button>
-            </div>
-
-            <div class="titan-dock-divider"></div>
-
-            <div class="titan-dock-group">
-                <button class="titan-bottom-btn" id="tNavMeny" onclick="titanBottomNav('meny')">
-                    <span class="titan-bottom-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-                    </span>
-                    <span>Meny</span>
-                </button>
-                <button class="titan-bottom-btn" id="tNavHem" onclick="titanBottomNav('hem')">
-                    <span class="titan-bottom-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                    </span>
-                    <span>Hem</span>
-                </button>
-                <button class="titan-bottom-btn" id="tNavKarta" onclick="titanBottomNav('karta')">
-                    <span class="titan-bottom-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-                    </span>
-                    <span>Karta</span>
-                </button>
-                <button class="titan-bottom-btn" id="tNavHR" onclick="titanBottomNav('hr')">
-                    <span class="dock-badge"></span>
-                    <span class="titan-bottom-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-                    </span>
-                    <span>HR</span>
-                </button>
-                <button class="titan-bottom-btn active" id="tNavRakel" onclick="titanBottomNav('rakel')">
-                    <span class="titan-bottom-icon">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.5 8.5a5 5 0 0 0 0 7"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M5.5 5.5a9.2 9.2 0 0 0 0 13"/><path d="M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg>
-                    </span>
-                    <span>Rakel</span>
-                </button>
-                <button class="titan-bottom-btn expand-btn" id="tNavExpandRight" title="Maximera / återställ höger panel" onclick="titanSetLayout('right-full')">
-                    <span class="titan-bottom-icon">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                    </span>
-                </button>
-            </div>
+            <button class="titan-bottom-btn util-tile expand-btn" id="tNavExpandLeft" title="Maximera / återställ vänster panel" onclick="titanSetLayout('left-full')">
+                <span class="titan-bottom-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+            </button>
+            <button class="titan-bottom-btn active" id="tNavNavigation" onclick="titanBottomNav('navigation')">
+                <span class="titan-bottom-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                </span>
+                <span>Navigation</span>
+            </button>
+            <button class="titan-bottom-btn" id="tNavKamera" onclick="titanBottomNav('kamera')">
+                <span class="titan-bottom-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </span>
+                <span>Kamera</span>
+            </button>
+            <button class="titan-bottom-btn util-tile" id="tNavMeny" onclick="titanBottomNav('meny')">
+                <span class="titan-bottom-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg>
+                </span>
+                <span>Meny</span>
+            </button>
+            <button class="titan-bottom-btn util-tile" id="tNavHem" onclick="titanBottomNav('hem')">
+                <span class="titan-bottom-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </span>
+                <span>Hem</span>
+            </button>
+            <button class="titan-bottom-btn" id="tNavKarta" onclick="titanBottomNav('karta')">
+                <span class="titan-bottom-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                </span>
+                <span>Karta</span>
+            </button>
+            <button class="titan-bottom-btn" id="tNavHR" onclick="titanBottomNav('hr')">
+                <span class="dock-badge"></span>
+                <span class="titan-bottom-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                </span>
+                <span>HR</span>
+            </button>
+            <button class="titan-bottom-btn active" id="tNavRakel" onclick="titanBottomNav('rakel')">
+                <span class="titan-bottom-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.5 8.5a5 5 0 0 0 0 7"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M5.5 5.5a9.2 9.2 0 0 0 0 13"/><path d="M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg>
+                </span>
+                <span>Rakel</span>
+            </button>
+            <button class="titan-bottom-btn util-tile expand-btn" id="tNavExpandRight" title="Maximera / återställ höger panel" onclick="titanSetLayout('right-full')">
+                <span class="titan-bottom-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+            </button>
         </div>
 
-        <!-- TITAN SEGMENTED VOLUME SLIDER OVERLAY (VIDEO 10:44–10:51) -->
+        <!-- TITAN SEGMENTED VOLUME SLIDER OVERLAY (EXACT VIDEO 10:45) -->
         <div class="titan-volume-overlay" id="titanVolumeOverlay">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:13.5px;">Volym &amp; Ljudutgång</strong>
+                <strong style="font-size:13px; color:#cbd5e1;">Kupévolym &amp; Ljudutgång</strong>
                 <button class="titan-back-btn" onclick="titanCloseVolumeOverlay()">✕ Stäng</button>
             </div>
             <div class="titan-vol-bars-row">
-                <button class="titan-pager-btn" style="width:34px; height:36px;" onclick="titanSetVolumeLevel(titanVolumeLevel - 1)" title="Sänk volym">🔈</button>
+                <button class="titan-vol-spk-step" onclick="titanSetVolumeLevel(titanVolumeLevel - 1)" title="Sänk volym">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
                 <div class="titan-vol-segments" id="titanVolSegments">
                     <div class="titan-vol-seg" onclick="titanSetVolumeLevel(1)"></div>
                     <div class="titan-vol-seg" onclick="titanSetVolumeLevel(2)"></div>
@@ -3844,11 +3863,13 @@ body.device-mode-hbc3 .titan-exit-solo-btn {
                     <div class="titan-vol-seg" onclick="titanSetVolumeLevel(4)"></div>
                     <div class="titan-vol-seg" onclick="titanSetVolumeLevel(5)"></div>
                 </div>
-                <button class="titan-pager-btn" style="width:34px; height:36px;" onclick="titanSetVolumeLevel(titanVolumeLevel + 1)" title="Höj volym">🔊</button>
+                <button class="titan-vol-spk-step" onclick="titanSetVolumeLevel(titanVolumeLevel + 1)" title="Höj volym">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </button>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <button class="titan-btn titan-btn-compact" id="titanVolMuteBtn" onclick="titanToggleCabinMute()">🔇 Tysta kupé (0)</button>
-                <button class="titan-btn titan-btn-compact" id="titanVolOutBtn" onclick="toggleTitanAudioOutput()">🎧 HBC3 / Fordon</button>
+                <button class="titan-btn titan-btn-dark titan-btn-compact" id="titanVolMuteBtn" onclick="titanToggleCabinMute()">🔇 Tysta kupé (0)</button>
+                <button class="titan-btn titan-btn-dark titan-btn-compact" id="titanVolOutBtn" onclick="toggleTitanAudioOutput()">🎧 HBC3 / Fordon</button>
             </div>
         </div>
 
@@ -3923,9 +3944,9 @@ body.device-mode-hbc3 .titan-exit-solo-btn {
         <!-- Grön lur, 4-vägs pilkors + OK & Röd lur / Ström mappade direkt över fotot -->
         <button class="hbc3-hit-btn round-key" style="left:16.0%;top:46.0%;width:13.0%;height:9.6%;" onpointerdown="unlockBrowserAudio(); pressGreen()" onpointerup="stopGreen()" onpointerleave="cancelGreen()" onpointercancel="cancelGreen()" title="Grön lur (Svara / Ring / Bekräfta)" aria-label="Grön lur"></button>
         <button class="hbc3-hit-btn round-key" style="left:38.6%;top:45.6%;width:20.0%;height:3.7%;" onpointerdown="unlockBrowserAudio(); pressArrow('upp')" title="Pil Upp (Välj talgrupp)" aria-label="Pil Upp"></button>
-        <button class="hbc3-hit-btn round-key" style="left:29.2%;top:47.6%;width:13.0%;height:6.4%;" onpointerdown="unlockBrowserAudio(); pressArrow('vänster')" title="Pil Vänster (Påbörjat uppdrag)" aria-label="Pil Vänster"></button>
+        <button class="hbc3-hit-btn round-key" style="left:29.2%;top:47.6%;width:13.0%;height:6.4%;" onpointerdown="onArrowLRDown('vänster', event)" onpointerup="onArrowLRUp('vänster', event)" onpointerleave="onArrowLRCancel()" onpointercancel="onArrowLRCancel()" oncontextmenu="event.preventDefault()" title="Pil Vänster (Håll in: Påbörjat uppdrag)" aria-label="Pil Vänster"></button>
         <button class="hbc3-hit-btn round-key" style="left:42.4%;top:49.4%;width:12.6%;height:2.9%;" onpointerdown="unlockBrowserAudio(); pressCenter()" title="OK / Bekräfta" aria-label="OK"></button>
-        <button class="hbc3-hit-btn round-key" style="left:55.2%;top:47.6%;width:13.0%;height:6.4%;" onpointerdown="unlockBrowserAudio(); pressArrow('höger')" title="Pil Höger (Påbörjat uppdrag)" aria-label="Pil Höger"></button>
+        <button class="hbc3-hit-btn round-key" style="left:55.2%;top:47.6%;width:13.0%;height:6.4%;" onpointerdown="onArrowLRDown('höger', event)" onpointerup="onArrowLRUp('höger', event)" onpointerleave="onArrowLRCancel()" onpointercancel="onArrowLRCancel()" oncontextmenu="event.preventDefault()" title="Pil Höger (Håll in: Påbörjat uppdrag)" aria-label="Pil Höger"></button>
         <button class="hbc3-hit-btn round-key" style="left:38.6%;top:52.1%;width:20.0%;height:3.7%;" onpointerdown="unlockBrowserAudio(); pressArrow('ner')" title="Pil Ner (Meny)" aria-label="Pil Ner"></button>
         <button class="hbc3-hit-btn round-key" style="left:68.2%;top:46.0%;width:13.0%;height:9.6%;" onpointerdown="unlockBrowserAudio(); startRed()" onpointerup="stopRed()" onpointerleave="cancelRed()" onpointercancel="cancelRed()" title="Röd lur (Tillbaka / Håll in 1,5s = Ström PÅ/AV)" aria-label="Röd lur / Ström"></button>
 
@@ -4515,7 +4536,7 @@ body.device-mode-hbc3 .titan-exit-solo-btn {
             <h3>SC21-knappar, PTT &amp; Status</h3>
             <p>• <b>PTT (Prata):</b> Håll in <b>PTT</b> på vänster sida (eller <b>Mellanslag</b> på datorn) för att sända röst till övriga spelare eller AI-RLC. Släpp när du talat färdigt.<br>
                • <b>Volym &amp; Nödknapp:</b> Justera volym på vredet upptill (◄/► eller mushjul). Håll in den röda <b>Nödknappen</b> för nödlarm (återställs med <b>Röd lur</b>).<br>
-               • <b>Påbörjat uppdrag:</b> Tryck <b>Pil Vänster (◄)</b> eller <b>Pil Höger (►)</b> i grundläget.<br>
+               • <b>Påbörjat uppdrag:</b> Håll in (långt tryck) <b>Pil Vänster (◄)</b> eller <b>Pil Höger (►)</b> i HBC3 eller RAKEL för att direkt skicka status <i>Påbörjat uppdrag</i>.<br>
                • <b>Klar, ledig:</b> Dubbelklicka snabbt (2×) på <b>Mitten-valknappen (ם)</b>.<br>
                • <b>Statusmeny:</b> Öppna <b>Meny ➔ Statusmeny</b> för samtliga statusar (<i>Klar ledig, Påbörjat uppdrag, Framme på plats, Upptagen, Disponibel, 16 Biträde önskas, Anropsbegäran, Rapport, Utgår</i>).<br>
                • <b>Profiler, SDS &amp; Smartmeny:</b> Byt ljudprofil (<i>Normal ljud, Normal tyst, Natt, Span, Tyst</i>) och läs/skicka <b>SDS-textmeddelanden</b> via <b>Meny</b>. Håll in <b>*</b> för knapplås och håll in <b>#</b> för <b>Smartmenyn</b> (belysning, nätskifte, fri status/portkod, sändarspärr, vänd skärm).</p>
@@ -4669,8 +4690,8 @@ body.device-mode-hbc3 .titan-exit-solo-btn {
         <!-- Grön lur, 4-vägs pilkors & Röd lur / Ström mappade direkt över högupplösta fotot -->
         <button class="sc21-hit-btn round-key" style="left:15.8%;top:76.6%;width:11.4%;height:6.9%;" onpointerdown="pressGreen()" onpointerup="stopGreen()" onpointerleave="cancelGreen()" onpointercancel="cancelGreen()" title="Grön lur (Svara / Ring / Bekräfta)" aria-label="Grön lur"></button>
         <button class="sc21-hit-btn round-key" style="left:37.2%;top:76.5%;width:20.6%;height:2.6%;" onpointerdown="pressArrow('upp')" title="Pil Upp (Välj talgrupp)" aria-label="Pil Upp"></button>
-        <button class="sc21-hit-btn round-key" style="left:28.4%;top:78.2%;width:12.8%;height:3.6%;" onpointerdown="pressArrow('vänster')" title="Pil Vänster (Påbörjat uppdrag)" aria-label="Pil Vänster"></button>
-        <button class="sc21-hit-btn round-key" style="left:53.8%;top:78.2%;width:12.8%;height:3.6%;" onpointerdown="pressArrow('höger')" title="Pil Höger (Påbörjat uppdrag)" aria-label="Pil Höger"></button>
+        <button class="sc21-hit-btn round-key" style="left:28.4%;top:78.2%;width:12.8%;height:3.6%;" onpointerdown="onArrowLRDown('vänster', event)" onpointerup="onArrowLRUp('vänster', event)" onpointerleave="onArrowLRCancel()" onpointercancel="onArrowLRCancel()" oncontextmenu="event.preventDefault()" title="Pil Vänster (Håll in: Påbörjat uppdrag)" aria-label="Pil Vänster"></button>
+        <button class="sc21-hit-btn round-key" style="left:53.8%;top:78.2%;width:12.8%;height:3.6%;" onpointerdown="onArrowLRDown('höger', event)" onpointerup="onArrowLRUp('höger', event)" onpointerleave="onArrowLRCancel()" onpointercancel="onArrowLRCancel()" oncontextmenu="event.preventDefault()" title="Pil Höger (Håll in: Påbörjat uppdrag)" aria-label="Pil Höger"></button>
         <button class="sc21-hit-btn round-key" style="left:37.2%;top:80.9%;width:20.6%;height:2.6%;" onpointerdown="pressArrow('ner')" title="Pil Ner (Meny)" aria-label="Pil Ner"></button>
         <button class="sc21-hit-btn round-key" style="left:67.9%;top:76.6%;width:11.4%;height:6.9%;" onpointerdown="startRed()" onpointerup="stopRed()" onpointerleave="cancelRed()" onpointercancel="cancelRed()" title="Röd lur (Tillbaka / Håll in 1,5s = Ström PÅ/AV)" aria-label="Röd lur / Ström"></button>
 
@@ -9163,6 +9184,52 @@ Regler för radiokommunikation:
     // =========================================================
     // 9. ARROWS, OK, SOFTKEYS & CALL BUTTONS
     // =========================================================
+    let arrowLRTimer = null;
+    let arrowLRLongPressed = false;
+    let activeArrowLR = null;
+
+    window.onArrowLRDown = function(dir, evt) {
+        if (evt) evt.preventDefault();
+        unlockBrowserAudio();
+        resetAutoKeylockTimer();
+        if (powerState === 'OFF' || powerState === 'BOOT' || powerState === 'PIN') return;
+        if (isLocked) { soundError(); showTempMsg("Knapplås aktivt", 1200, 'warn'); return; }
+        clearTimeout(arrowLRTimer);
+        arrowLRLongPressed = false;
+        activeArrowLR = dir;
+        arrowLRTimer = setTimeout(() => {
+            arrowLRLongPressed = true;
+            activeArrowLR = null;
+            if (powerState === 'OFF' || powerState === 'BOOT' || powerState === 'PIN') return;
+            if (isLocked) { soundError(); showTempMsg("Knapplås aktivt", 1200, 'warn'); return; }
+            if (typeof window.sendStatusToRlc === 'function') {
+                window.sendStatusToRlc("Påbörjat uppdrag");
+            }
+        }, 550);
+    };
+
+    window.onArrowLRUp = function(dir, evt) {
+        if (evt) evt.preventDefault();
+        clearTimeout(arrowLRTimer);
+        arrowLRTimer = null;
+        if (arrowLRLongPressed) {
+            arrowLRLongPressed = false;
+            activeArrowLR = null;
+            return;
+        }
+        if (activeArrowLR === dir) {
+            activeArrowLR = null;
+            window.pressArrow(dir);
+        }
+    };
+
+    window.onArrowLRCancel = function() {
+        clearTimeout(arrowLRTimer);
+        arrowLRTimer = null;
+        arrowLRLongPressed = false;
+        activeArrowLR = null;
+    };
+
     window.pressArrow = function(dir) {
         resetAutoKeylockTimer();
         if (powerState === 'OFF' || powerState === 'PIN') return;
@@ -12751,14 +12818,26 @@ Regler för radiokommunikation:
         else if (key === 'ABC') { titanKbNumeric = false; }
 
         if (targetType === 'tg') {
-            if (key === '123' || key === 'ABC') { renderTitanRightPane(); return; }
+            if (key === '123' || key === 'ABC') {
+                const kbEl = document.getElementById('titanInlineTgSearchKb');
+                if (kbEl) kbEl.innerHTML = titanBuildTouchKeyboardHtml('tg');
+                else renderTitanRightPane();
+                return;
+            }
             if (key === '⌫') titanTgSearchQuery = titanTgSearchQuery.slice(0, -1);
             else if (key === 'RENSA') titanTgSearchQuery = '';
             else if (key === 'MELLANSLAG') titanTgSearchQuery += ' ';
             else titanTgSearchQuery += key;
-            renderTitanRightPane();
             const inp = document.getElementById('titanInlineTgSearchInp');
-            if (inp) { inp.value = titanTgSearchQuery; inp.focus(); }
+            if (inp) {
+                inp.value = titanTgSearchQuery;
+                if (typeof titanUpdateTgSearchResults === 'function') titanUpdateTgSearchResults();
+                inp.focus();
+                const end = inp.value.length;
+                try { inp.setSelectionRange(end, end); } catch (_) {}
+            } else {
+                renderTitanRightPane();
+            }
         } else if (targetType === 'nav') {
             const kbEl = document.getElementById('titanNavSearchKb');
             if (key === '123' || key === 'ABC') {
@@ -12877,25 +12956,27 @@ Regler för radiokommunikation:
                     </div>
 
                     <div class="titan-rakel-bottom-row1">
-                        <button class="titan-btn titan-btn-dark titan-btn-compact" onclick="titanPrevTg()">
-                            <span class="titan-btn-icon">↺</span>
-                            <span>Föregående talgrupp</span>
+                        <button class="titan-btn titan-btn-dark titan-btn-stacked" onclick="titanPrevTg()">
+                            <span class="titan-btn-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+                            <span>Föregående<br>talgrupp</span>
                         </button>
-                        <button class="titan-btn titan-btn-dark titan-btn-compact" onclick="titanNormalTg()">
-                            <span class="titan-btn-icon">Ⓝ</span>
-                            <span>Normalpassning</span>
+                        <button class="titan-btn titan-btn-dark titan-btn-stacked" onclick="titanNormalTg()">
+                            <span class="titan-btn-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M9 16V8l6 8V8"/></svg></span>
+                            <span>Normal-<br>passning</span>
                         </button>
                         <button class="titan-btn titan-btn-hangup titan-btn-compact" onclick="titanHangupCall()" title="Lägg på / Avsluta samtal">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.46l-5.27-.61-2.52 2.52a15.045 15.045 0 0 1-6.59-6.59l2.53-2.53L8.54 3H3.03C2.45 13.18 10.82 21.55 21 20.97v-5.51z" transform="rotate(135 12 12)"/></svg>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.46l-5.27-.61-2.52 2.52a15.045 15.045 0 0 1-6.59-6.59l2.53-2.53L8.54 3H3.03C2.45 13.18 10.82 21.55 21 20.97v-5.51z" transform="rotate(135 12 12)"/></svg>
                         </button>
                     </div>
 
                     <div class="titan-rakel-bottom-row2">
-                        <button class="titan-btn titan-btn-mid titan-btn-compact ${pStart.cls}" style="justify-content:center;" onclick="titanStartMission()">
-                            ${titanEscHtml(pStart.txt)}
+                        <button class="titan-btn titan-btn-mid titan-btn-stacked ${pStart.cls}" onclick="titanStartMission()">
+                            <span class="titan-btn-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+                            <span>${titanEscHtml(pStart.txt)}</span>
                         </button>
-                        <button class="titan-btn titan-btn-action titan-btn-compact ${pCall.cls}" style="justify-content:center;" onclick="titanCallRequest()">
-                            ${titanEscHtml(pCall.txt)}
+                        <button class="titan-btn titan-btn-action titan-btn-stacked ${pCall.cls}" onclick="titanCallRequest()">
+                            <span class="titan-btn-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/></svg></span>
+                            <span>${titanEscHtml(pCall.txt)}</span>
                         </button>
                     </div>
                 </div>
@@ -12956,42 +13037,26 @@ Regler för radiokommunikation:
             return;
         }
 
-        // 4. SÖK TALGRUPP (INLINE + BUILT-IN TOUCH KEYBOARD)
+        // 4. SÖK TALGRUPP (INLINE + BUILT-IN TOUCH KEYBOARD + REGIONAL RLC)
         if (titanRightView === 'search_tg') {
-            const q = titanTgSearchQuery.trim().toLowerCase();
-            const allTgs = typeof getAllTalkgroupsFlat === 'function' ? getAllTalkgroupsFlat() : [];
-            const activeIdx = (typeof activeSelection !== 'undefined' && activeSelection?.tgObj?.index) || '';
-            const matches = q ? allTgs.filter(item =>
-                (item.tg.name && item.tg.name.toLowerCase().includes(q)) ||
-                (item.folder && item.folder.toLowerCase().includes(q)) ||
-                (item.tg.index && item.tg.index.toLowerCase().includes(q))
-            ) : allTgs.slice(0, 14);
-            const gridHtml = matches.slice(0, 20).map(hit => {
-                const sel = hit.tg.index === activeIdx ? 'is-selected' : '';
-                return `
-                    <button class="titan-btn titan-btn-dark ${sel}" style="flex-direction:column; align-items:flex-start; gap:1px; min-height:42px; padding:6px 10px;" onclick="switchTitanTgByObj('${titanEscHtml(hit.tg.index)}')">
-                        <span style="font-size:12.5px; font-weight:700;">${titanEscHtml(hit.tg.name)}</span>
-                        <span style="font-size:10px; color:#cbd5e1;">#${titanEscHtml(hit.tg.index)} • ${titanEscHtml(hit.folder)}</span>
-                    </button>
-                `;
-            }).join('');
             pane.innerHTML = `
                 <div class="titan-right-view" style="gap:6px;">
                     <div class="titan-right-subhdr">
                         <span class="titan-right-subhdr-title">Sök talgrupp</span>
                         <button class="titan-back-btn" onclick="titanSetRightView('rakel')">‹ Rakel</button>
                     </div>
-                    <input id="titanInlineTgSearchInp" class="titan-addr-input" style="padding:7px 10px; font-size:13px;" value="${titanEscHtml(titanTgSearchQuery)}" placeholder="Skriv namn eller index (t.ex. MPU, INSATS)..." oninput="titanTgSearchQuery=this.value; renderTitanRightPane(); document.getElementById('titanInlineTgSearchInp')?.focus();" autocomplete="off" />
-                    <div class="titan-grid-2" style="grid-auto-rows:minmax(42px,auto);">${gridHtml || '<div style="grid-column:span 2; color:#fca5a5; font-size:12px; padding:6px;">Ingen träff.</div>'}</div>
-                    <div class="titan-kb">${titanBuildTouchKeyboardHtml('tg')}</div>
+                    <input id="titanInlineTgSearchInp" class="titan-addr-input" style="padding:7px 10px; font-size:13px;" value="${titanEscHtml(titanTgSearchQuery)}" placeholder="Skriv namn eller index (t.ex. RLC, MPU, INSATS)..." oninput="titanTgSearchQuery=this.value; titanUpdateTgSearchResults();" autocomplete="off" />
+                    <div id="titanInlineTgSearchResults" class="titan-grid-2" style="grid-auto-rows:minmax(42px,auto);"></div>
+                    <div id="titanInlineTgSearchKb" class="titan-kb">${titanBuildTouchKeyboardHtml('tg')}</div>
                 </div>
             `;
+            titanUpdateTgSearchResults();
             return;
         }
 
         // 5. INDEX KEYPAD (INLINE 3x4 NUMPAD + BLUE SUBMIT)
         if (titanRightView === 'index') {
-            const allTgs = typeof getAllTalkgroupsFlat === 'function' ? getAllTalkgroupsFlat() : [];
+            const allTgs = titanGetSearchableTalkgroups();
             const exact = titanIndexBuffer ? allTgs.find(x => x.tg.index === titanIndexBuffer) : null;
             const partial = !exact && titanIndexBuffer ? allTgs.find(x => x.tg.index && x.tg.index.startsWith(titanIndexBuffer)) : null;
             const previewTxt = exact
@@ -13470,6 +13535,47 @@ Regler för radiokommunikation:
         else titanSetRightView('sds');
     };
 
+    const TITAN_EXTRA_RLC_TGS = [
+        { folder: 'RLC Regional', tg: { name: 'RLC Öst', index: '9101', isDmo: false } },
+        { folder: 'RLC Regional', tg: { name: 'RLC Väst', index: '9102', isDmo: false } },
+        { folder: 'RLC Regional', tg: { name: 'RLC Bergslagen', index: '9103', isDmo: false } },
+        { folder: 'RLC Regional', tg: { name: 'RLC Stockholm', index: '9104', isDmo: false } },
+        { folder: 'RLC Regional', tg: { name: 'RLC Syd', index: '9105', isDmo: false } },
+        { folder: 'RLC Regional', tg: { name: 'RLC Mitt', index: '9106', isDmo: false } },
+        { folder: 'RLC Regional', tg: { name: 'RLC Nord', index: '9107', isDmo: false } }
+    ];
+
+    function titanGetSearchableTalkgroups() {
+        const base = typeof getAllTalkgroupsFlat === 'function' ? getAllTalkgroupsFlat() : [];
+        const extras = TITAN_EXTRA_RLC_TGS.filter(ex =>
+            !base.some(b => b.tg.index === ex.tg.index || (b.tg.name && b.tg.name.toLowerCase() === ex.tg.name.toLowerCase()))
+        );
+        return [...base, ...extras];
+    }
+
+    window.titanUpdateTgSearchResults = function() {
+        const gridEl = document.getElementById('titanInlineTgSearchResults');
+        if (!gridEl) return;
+        const q = titanTgSearchQuery.trim().toLowerCase();
+        const allTgs = titanGetSearchableTalkgroups();
+        const activeIdx = (typeof activeSelection !== 'undefined' && activeSelection?.tgObj?.index) || '';
+        const matches = q ? allTgs.filter(item =>
+            (item.tg.name && item.tg.name.toLowerCase().includes(q)) ||
+            (item.folder && item.folder.toLowerCase().includes(q)) ||
+            (item.tg.index && item.tg.index.toLowerCase().includes(q))
+        ) : allTgs.slice(0, 14);
+        const gridHtml = matches.slice(0, 20).map(hit => {
+            const sel = hit.tg.index === activeIdx ? 'is-selected' : '';
+            return `
+                <button class="titan-btn titan-btn-dark ${sel}" style="flex-direction:column; align-items:flex-start; gap:1px; min-height:42px; padding:6px 10px;" onclick="switchTitanTgByObj('${titanEscHtml(hit.tg.index)}')">
+                    <span style="font-size:12.5px; font-weight:700;">${titanEscHtml(hit.tg.name)}</span>
+                    <span style="font-size:10px; color:#cbd5e1;">#${titanEscHtml(hit.tg.index)} • ${titanEscHtml(hit.folder)}</span>
+                </button>
+            `;
+        }).join('');
+        gridEl.innerHTML = gridHtml || '<div style="grid-column:span 2; color:#fca5a5; font-size:12px; padding:6px;">Ingen träff.</div>';
+    };
+
     window.titanIdxKey = function(k) {
         if (typeof soundKeypress === 'function') soundKeypress();
         if (k === 'C') titanIndexBuffer = '';
@@ -13479,7 +13585,7 @@ Regler för radiokommunikation:
     };
     window.titanIdxSubmit = function() {
         if (!titanIndexBuffer) return;
-        const allTgs = typeof getAllTalkgroupsFlat === 'function' ? getAllTalkgroupsFlat() : [];
+        const allTgs = titanGetSearchableTalkgroups();
         const hit = allTgs.find(x => x.tg.index === titanIndexBuffer) || allTgs.find(x => x.tg.index && x.tg.index.startsWith(titanIndexBuffer));
         if (hit) {
             switchTitanTgByObj(hit.tg.index);
@@ -13490,7 +13596,7 @@ Regler för radiokommunikation:
     };
 
     window.switchTitanTgByObj = function(tgIndex) {
-        const allTgs = getAllTalkgroupsFlat();
+        const allTgs = titanGetSearchableTalkgroups();
         const hit = allTgs.find(t => t.tg.index === tgIndex);
         if (hit) {
             previousSelection = { ...activeSelection };
@@ -13823,9 +13929,15 @@ Regler för radiokommunikation:
             const row = document.createElement('button');
             row.type = 'button';
             row.className = 'titan-nav-search-row';
-            const hasNum = /\d/.test(item.displayName);
+            const parts = String(item.displayName || '').split(',');
+            const primary = parts[0]?.trim() || item.displayName;
+            const secondary = parts.slice(1).join(',').trim();
+            const hasNum = /\d/.test(primary);
             row.innerHTML = `
-                <span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📍 ${titanEscHtml(item.displayName)}</span>
+                <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;">
+                    <span style="font-size:13px; font-weight:700; color:#f8fafc; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${titanEscHtml(primary)}</span>
+                    ${secondary ? `<span style="font-size:11px; color:#9ca3af; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${titanEscHtml(secondary)}</span>` : ''}
+                </div>
                 ${!hasNum ? `<span class="titan-nav-gatu-badge" title="Lägg till gatunummer">+ Gatunummer</span>` : ''}
             `;
             const badge = row.querySelector('.titan-nav-gatu-badge');
@@ -13834,7 +13946,7 @@ Regler för radiokommunikation:
                     ev.stopPropagation();
                     const inp = document.getElementById('titanAddrInput');
                     if (inp) {
-                        inp.value = item.displayName.split(',')[0].trim() + ' ';
+                        inp.value = primary + ' ';
                         titanKbNumeric = true;
                         const kb = document.getElementById('titanNavSearchKb');
                         if (kb) kb.innerHTML = titanBuildTouchKeyboardHtml('nav');
